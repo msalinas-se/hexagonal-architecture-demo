@@ -1,8 +1,11 @@
 package com.example.hexagonal.domain.model;
 
+import lombok.Getter;
+
 import java.math.BigDecimal;
 import java.util.Objects;
 
+@Getter
 public class Money {
 
     private final BigDecimal amount;
@@ -29,14 +32,6 @@ public class Money {
 
     public Money multiply(int quantity) {
         return new Money(this.amount.multiply(BigDecimal.valueOf(quantity)), this.currency);
-    }
-
-    public BigDecimal getAmount() {
-        return amount;
-    }
-
-    public String getCurrency() {
-        return currency;
     }
 
     @Override

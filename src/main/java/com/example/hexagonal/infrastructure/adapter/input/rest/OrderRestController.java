@@ -8,6 +8,7 @@ import com.example.hexagonal.infrastructure.adapter.input.rest.dto.CreateOrderRe
 import com.example.hexagonal.infrastructure.adapter.input.rest.dto.OrderResponse;
 import com.example.hexagonal.infrastructure.adapter.input.rest.dto.UpdateOrderStatusRequest;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,6 +18,7 @@ import java.util.List;
  * Input adapter (driving adapter): translates HTTP requests into use case calls.
  * Depends only on input port interfaces, never on the service implementation.
  */
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/orders")
 public class OrderRestController {
@@ -25,18 +27,6 @@ public class OrderRestController {
     private final GetOrderUseCase getOrderUseCase;
     private final ListOrdersUseCase listOrdersUseCase;
     private final UpdateOrderStatusUseCase updateOrderStatusUseCase;
-
-    public OrderRestController(
-        CreateOrderUseCase createOrderUseCase,
-        GetOrderUseCase getOrderUseCase,
-        ListOrdersUseCase listOrdersUseCase,
-        UpdateOrderStatusUseCase updateOrderStatusUseCase
-    ) {
-        this.createOrderUseCase = createOrderUseCase;
-        this.getOrderUseCase = getOrderUseCase;
-        this.listOrdersUseCase = listOrdersUseCase;
-        this.updateOrderStatusUseCase = updateOrderStatusUseCase;
-    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

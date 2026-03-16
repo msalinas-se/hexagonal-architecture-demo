@@ -1,5 +1,7 @@
 package com.example.hexagonal.domain.model;
 
+import lombok.Getter;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,6 +12,7 @@ import java.util.UUID;
  * Aggregate root of the Order domain.
  * Contains pure business logic with no framework dependencies.
  */
+@Getter
 public class Order {
 
     private final String id;
@@ -79,9 +82,5 @@ public class Order {
             .reduce(Money.of(0, "USD"), Money::add);
     }
 
-    public String getId() { return id; }
-    public String getCustomerId() { return customerId; }
     public List<OrderItem> getItems() { return Collections.unmodifiableList(items); }
-    public OrderStatus getStatus() { return status; }
-    public LocalDateTime getCreatedAt() { return createdAt; }
 }

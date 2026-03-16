@@ -6,6 +6,7 @@ import com.example.hexagonal.domain.model.Order;
 import com.example.hexagonal.domain.model.OrderItem;
 import com.example.hexagonal.infrastructure.adapter.output.persistence.entity.OrderEntity;
 import com.example.hexagonal.infrastructure.adapter.output.persistence.entity.OrderItemEntity;
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,13 +15,10 @@ import java.util.Optional;
  * Output adapter: implements the OrderRepositoryPort using Spring Data JPA.
  * Maps between domain objects and JPA entities — the domain stays clean.
  */
+@RequiredArgsConstructor
 public class OrderPersistenceAdapter implements OrderRepositoryPort {
 
     private final OrderJpaRepository jpaRepository;
-
-    public OrderPersistenceAdapter(OrderJpaRepository jpaRepository) {
-        this.jpaRepository = jpaRepository;
-    }
 
     @Override
     public Order save(Order order) {

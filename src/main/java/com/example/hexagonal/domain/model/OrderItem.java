@@ -1,7 +1,10 @@
 package com.example.hexagonal.domain.model;
 
+import lombok.Getter;
+
 import java.util.Objects;
 
+@Getter
 public class OrderItem {
 
     private final String productId;
@@ -23,8 +26,4 @@ public class OrderItem {
         return unitPrice.multiply(quantity);
     }
 
-    public String getProductId() { return productId; }
-    public String getProductName() { return productName; }
-    public int getQuantity() { return quantity; }
-    public Money getUnitPrice() { return unitPrice; }
 }

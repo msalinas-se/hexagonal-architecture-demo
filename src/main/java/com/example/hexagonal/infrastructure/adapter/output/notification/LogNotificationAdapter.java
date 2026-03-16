@@ -2,16 +2,14 @@ package com.example.hexagonal.infrastructure.adapter.output.notification;
 
 import com.example.hexagonal.application.port.output.NotificationPort;
 import com.example.hexagonal.domain.model.Order;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Output adapter: implements NotificationPort using simple logging.
  * Could be swapped for an email/SMS adapter without touching any other layer.
  */
+@Slf4j
 public class LogNotificationAdapter implements NotificationPort {
-
-    private static final Logger log = LoggerFactory.getLogger(LogNotificationAdapter.class);
 
     @Override
     public void notifyOrderCreated(Order order) {

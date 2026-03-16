@@ -11,6 +11,7 @@ import com.example.hexagonal.domain.model.Money;
 import com.example.hexagonal.domain.model.Order;
 import com.example.hexagonal.domain.model.OrderItem;
 import com.example.hexagonal.domain.model.OrderStatus;
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
@@ -19,16 +20,12 @@ import java.util.List;
  * Implements all input ports and depends on output ports (injected via constructor).
  * No framework annotations here — wiring is done in BeanConfiguration.
  */
+@RequiredArgsConstructor
 public class OrderService implements CreateOrderUseCase, GetOrderUseCase,
         ListOrdersUseCase, UpdateOrderStatusUseCase {
 
     private final OrderRepositoryPort orderRepository;
     private final NotificationPort notificationPort;
-
-    public OrderService(OrderRepositoryPort orderRepository, NotificationPort notificationPort) {
-        this.orderRepository = orderRepository;
-        this.notificationPort = notificationPort;
-    }
 
     @Override
     public Order createOrder(CreateOrderCommand command) {
